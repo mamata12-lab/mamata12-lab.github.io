@@ -4,7 +4,7 @@
 <title>Behind the Looking Glass</title>
 <meta charset="utf-8">
 <link rel="stylesheet"
-href="lookingglass.css">
+href="css/lookingglass.css">
 </head>
 <body>
     <div id="wrapper">
@@ -18,7 +18,20 @@ href="lookingglass.css">
             <ul>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="aquariums.html" class="current">Aquariums</a></li>
-                <li><a href="livestock.html">Livestock</a></li>
+                <li class="dropdown">
+                    <button class="dropdown-button" 
+                        type="button"
+                        aria-expanded="false">
+                        Livestock
+                        <span class="caret"></span>
+                    </button>
+
+                    <ul class="dropdown-menu">
+                        <li><a href="livestock/fish.html">Fish</a></li>
+                        <li><a href="livestock/corals.html">Corals</a></li>
+                        <li><a href="livestock/inverts.html">Invertebrates</a></li>
+                    </ul>
+                </li>
                 <li><a href="equipment.html">Equipment</a></li>
                 <li><a href="maintenance.html">Maintenance</a></li>
                 <li><a href="feedback.html">Feedback</a></li>
@@ -90,6 +103,14 @@ href="lookingglass.css">
                 <h3>Explore</h3>
                     <a href="index.html">Home</a>
                     <a href="aquariums.html">Aquariums</a>
+
+                    <span class="footer-cetegory">Livestock</span>
+                    <div class="footer-subnav">
+                        <a href="livestock/fish.html">Fish</a>
+                        <a href="livestock/corals.html">Corals</a>
+                        <a href="livestock/inverts.html">Invertebrates</a>
+                    </div>
+                    
                     <a href="livestock.html">Livestock</a>
                     <a href="equipment.html">Equipment</a>
                     <a href="maintenance.html">Maintenance</a>
@@ -102,5 +123,6 @@ href="lookingglass.css">
             </div>
         </footer>
     </div>
+    <script src="js/lookingglass.js"></script>
 </body>
 </html>

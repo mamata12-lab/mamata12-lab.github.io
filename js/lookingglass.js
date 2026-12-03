@@ -46,3 +46,11 @@ document.querySelectorAll("details").forEach((details) => {
         }
     });
 });
+
+window.addEventListener("pageshow", function () {
+    const feedbackForm = document.querySelector(".feedback-form");
+
+    if (feedbackForm) {
+        feedbackForm.reset();
+    }
+});

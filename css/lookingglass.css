@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: "Inter", sans-serif;
 }
@@ -119,6 +123,112 @@ footer h3 {
     margin-bottom: 1em;
 }
 
+.video-hero {
+    position: relative;
+    height: 100vh;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--footer-color);
+}
+
+.hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 20, 38, 0.25);
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    z-index: 2;
+    top: 15%;
+    left: 8%;
+}
+
+.video-hero .hero-overlay h1 {
+    color: #F5F0EA;
+    margin: 0;
+    font-size: clamp(2.5em, 6vw, 5em);
+}
+
+.video-hero .tagline {
+    color: #F5F0EA;
+    font-size: clamp(1.1em, 2.5vw, 2em);
+    margin-top: 0.5em;
+}
+
+.dive-in {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 2em;
+    transform: translateX(-50%);
+
+    color: #F5F0EA;
+    text-decoration: none;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+}
+
+.dive-in span {
+    display: block;
+    margin-top: 0.25em;
+    font-size: 1.25em;
+}
+
+.dive-in:hover {
+    color: #ED7048;
+}
+
+.home-header {
+    background-image: url(../images/glass_hero.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 200px;
+    padding: 2em;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    opacity: 0;
+    transform: translateY(-20px);
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.home-header h1 {
+    color: #F5F0EA;
+    margin: 0;
+    font-size: 2.25em;
+}
+
+.home-header .tagline {
+    color: #F5F0EA;
+    margin-top: 0.5em;
+    margin-bottom: 0;
+    font-size: 1.25em;
+    font-weight: bold;
+}
+
+.home-header.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 .tagline {
     color: #F5F0EA;
     margin-top: 0.5em;
@@ -211,6 +321,36 @@ nav a.current::after,
     padding: 0.2em 0;
 }
 
+.home-main {
+    display: block;
+}
+
+.home-intro,
+.journey-entry {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2em;
+    min-width: 0;
+}
+
+.journey-image,
+.journey-text,
+.home-intro > * {
+    min-width: 0;
+}
+
+.journey-image img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--footer-color);
+}
+
 .page-title {
     text-align: center;
     color: var(--footer-color);
@@ -245,7 +385,7 @@ nav a.current::after,
 }
 
 .details-content > ul {
-    margin-top: 0.75;
+    margin-top: 0.75em;
 }
 
 details[open] .details-content {
@@ -253,29 +393,67 @@ details[open] .details-content {
     opacity: 1;
 }
 
-.maintenance-main {
+.reef-care-main {
     display: block;
 }
 
-.maintenance-image {
+.equipment-images {
+    display: grid; 
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
     width: 80%;
-    max-width: 1000px;
-    margin: 0 auto 2em;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
-.maintenance-image img {
+.equipment-images img {
     display: block;
     width: 100%;
     height: auto;
 }
 
-.maintenance-intro {
+.equipment-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1em;
+    margin-bottom: 2em;
+}
+
+.equipment-section h2 {
+    text-align: center;
+}
+
+.equipment-section img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.equipment-intro {
+    width: 90%;
+    max-width: 1100px;
+    margin: 1.5em auto 0;
+}
+
+.testing-image {
+    width: 80%;
+    max-width: 1000px;
+    margin: 0 auto 2em;
+}
+
+.testing-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.parameters-intro {
     width: 80%;
     max-width: 800px;
     margin: 0 auto 2em;
 }
 
-.maintenance-intro h2 {
+.parameters-intro h2 {
     text-align: center;
 }
 
@@ -338,6 +516,61 @@ details[open] .details-content {
     margin: 1em auto 0;
     font-size: 0.85em;
     font-style: italic;
+}
+
+.water-changes {
+    width: 90%;
+    max-width: 1100px;
+    margin: 3em auto 0;
+}
+
+.water-changes h2 {
+    text-align: center;
+}
+
+.water-changes a:link,
+.water-changes a:visited {
+    color: #121426;
+}
+
+.water-changes a:hover {
+    color: #ED7048;
+}
+
+.feedback-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2em;
+    min-width: 0;
+}
+
+.feedback-intro,
+.feedback-form {
+    min-width: 0;
+}
+
+.feedback-intro {
+    min-width: 0;
+}
+
+.feedback-fish {
+    margin: 2em auto 0;
+    width: 75%;
+    max-width: 100%;
+}
+
+.feedback-fish img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.feedback-fish figcaption {
+    margin-top: 0.5em;
+    text-align: center;
+    font-style: italic;
+    font-size: 0.9em;
 }
 
 .feedback-form {
@@ -423,6 +656,16 @@ details[open] .details-content {
     margin-bottom: 0.5em;
 }
 
+.footer-info a:link,
+.footer-info a:visited {
+    color: #F5F0EA;
+    text-decoration: none;
+}
+
+.footer-info a:hover {
+    color: #ED7048;
+}
+
 #wrapper {
     color: #121426;
     background-color: #F5F0EA;
@@ -449,6 +692,11 @@ details[open] .details-content {
 }
 
 @media (min-width: 600px) and (max-width: 1023px) {
+    
+    .home-header {
+        grid-area: homeheader;
+    }
+
     header {
         grid-area: header;
     }
@@ -488,23 +736,29 @@ details[open] .details-content {
         margin-top: 1em;
     }
 
+    .home-main {
+        min-width: 0;
+        width: auto;
+    }
+
     .footer-wave {
         grid-area: wave;
     }
 
     #wrapper {
-        display: grid;
-        grid-template-columns: 12em 1fr;
-        grid-template-areas:
-            "header header"
-            "nav title"
-            "nav main"
-            "wave wave"
-            "footer footer";
+    display: grid;
+    grid-template-columns: 12em 1fr;
+    grid-template-areas:
+        "header header"
+        "homeheader homeheader"
+        "nav main"
+        "wave wave"
+        "footer footer";
     }
 }
 
 @media (min-width: 1024px) {
+    
     nav > ul {
         display: flex;
         flex-wrap: nowrap;
@@ -532,6 +786,18 @@ details[open] .details-content {
         padding: 0.5em;
         background-color: #F5F0EA;
         z-index: 10;
+    }
+
+    .home-main {
+        display: block;
+    }
+
+    .home-intro,
+    .journey-entry {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 2em;
+        margin-bottom: 2em;
     }
 
     .livestock-entry {
@@ -569,6 +835,17 @@ details[open] .details-content {
 
     main:not(.livestock-main) .main-image {
         margin-top: 1.5em;
+    }
+
+    .reef-care-main {
+        display: block;
+    }
+
+    .feedback-main {
+        display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 2em;
+        align-items: start;
     }
 
     .feedback-form {

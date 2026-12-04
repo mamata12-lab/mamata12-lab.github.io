@@ -54,3 +54,25 @@ window.addEventListener("pageshow", function () {
         feedbackForm.reset();
     }
 });
+
+const videoHero = document.querySelector(".video-hero");
+const homeHeader = document.querySelector(".home-header");
+
+if (videoHero && homeHeader) {
+    const heroObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    homeHeader.classList.remove("visible");
+                } else {
+                    homeHeader.classList.add("visible");
+                }
+            });
+        },
+        {
+            threshold: 0.1
+        }
+    );
+
+    heroObserver.observe(videoHero);
+}

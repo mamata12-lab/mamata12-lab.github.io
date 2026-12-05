@@ -4,25 +4,28 @@ html {
 
 body {
     font-family: "Inter", sans-serif;
+    margin: 0;
+    padding: 0;
 }
 
 header { 
-        background-image: url(../images/glass_hero.jpg);
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        height: 200px;
-        padding: 2em;
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: flex-start;
+    background-image: url(../images/glass_hero2_bottom.jpg);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    height: 200px;
+    padding: 2em;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
 }
 
 header h1 {
-    color: #F5F0EA;
+    color: #D9EDE7;
     margin: 0;
     font-size: 2.25em;
+    text-shadow: 1px 1px 3px rgba(18, 20, 38, 0.6);
 }
 
 header h3 {
@@ -36,31 +39,31 @@ h1, h2, h3 {
 }
 
 nav { 
-        padding: 1em 0 0.25em;
-        text-align: center;
-        font-size: 120%;
-        font-weight: bold;
-     }
+    padding: 1em 0 0.25em;
+    text-align: center;
+    font-size: 120%;
+    font-weight: bold;
+}
 
 nav ul {
-        list-style-type: none;
-        margin: 0;
-        padding-left: 0;
-        font-size: 1.2em;
-    }
+    list-style-type: none;
+    margin: 0;
+    padding-left: 0;
+    font-size: 1.2em;
+}
 
 nav a { 
-        text-decoration: none; 
-    }
+    text-decoration: none; 
+}
 
 nav a:link,
 nav a:visited {
-        color: #121426;
-    }
+    color: #121426;
+}
 
 nav a:hover {
-        color: #ED7048;
-    }
+    color: #ED7048;
+}
 
 nav li {
     padding: 0.5em;
@@ -124,7 +127,9 @@ footer h3 {
 }
 
 .video-hero {
+    background-image: none;
     position: relative;
+    width: 100%;
     height: 100vh;
     padding: 0;
     overflow: hidden;
@@ -137,6 +142,7 @@ footer h3 {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center bottom;
 }
 
 .video-hero::after {
@@ -166,6 +172,19 @@ footer h3 {
     margin-top: 0.5em;
 }
 
+.video-hero .hero-overlay h1,
+.home-header h1 {
+    color: #D9EDE7;
+    text-shadow: 1px 1px 3px rgba(18, 20, 38, 0.6);
+}
+
+.video-hero .tagline,
+.home-header .tagline,
+.dive-in {
+    color: #E8DED3;
+    text-shadow: 1px 1px 3px rgba(18, 20, 38, 0.6);
+}
+
 .dive-in {
     position: absolute;
     z-index: 2;
@@ -173,7 +192,7 @@ footer h3 {
     bottom: 2em;
     transform: translateX(-50%);
 
-    color: #F5F0EA;
+    color: #E8DED3;
     text-decoration: none;
     font-family: "Cormorant Garamond", Georgia, serif;
     font-size: 1.5em;
@@ -191,10 +210,15 @@ footer h3 {
     color: #ED7048;
 }
 
+.dive-target {
+    position: relative;
+    top: 10px;
+}
+
 .home-header {
-    background-image: url(../images/glass_hero.jpg);
-    background-size: cover;
-    background-position: center;
+    background-image: url(../images/glass_hero2_bottom.jpg);
+    background-size: 100% auto;
+    background-position: center bottom;
     background-repeat: no-repeat;
     height: 200px;
     padding: 2em;
@@ -230,11 +254,12 @@ footer h3 {
 }
 
 .tagline {
-    color: #F5F0EA;
+    color: #D9EDE7;
     margin-top: 0.5em;
     margin-bottom: 0;
     font-size: 1.25em;
     font-weight: bold;
+    text-shadow: 1px 1px 3px rgba(18, 20, 38, 0.6);
 }
 
 nav a.current,
@@ -333,6 +358,12 @@ nav a.current::after,
     min-width: 0;
 }
 
+.journey-image {
+    width: 70%;
+    margin: 0;
+    min-width: 0;
+}
+
 .journey-image,
 .journey-text,
 .home-intro > * {
@@ -370,6 +401,11 @@ nav a.current::after,
     display: none;
 }
 
+.main-image {
+    width: 70%;
+    margin: 0;
+}
+
 .main-image img {
     display: block;
     width: 100%;
@@ -401,9 +437,9 @@ details[open] .details-content {
     display: grid; 
     grid-template-columns: 1fr 1fr;
     gap: 1em;
-    width: 80%;
+    width: 70%;
     max-width: 900px;
-    margin: 0 auto;
+    margin: 0;
 }
 
 .equipment-images img {
@@ -420,7 +456,7 @@ details[open] .details-content {
 }
 
 .equipment-section h2 {
-    text-align: center;
+    text-align: left;
 }
 
 .equipment-section img {
@@ -432,7 +468,7 @@ details[open] .details-content {
 .equipment-intro {
     width: 90%;
     max-width: 1100px;
-    margin: 1.5em auto 0;
+    margin: 1.5em 0 0;
 }
 
 .testing-image {
@@ -450,11 +486,11 @@ details[open] .details-content {
 .parameters-intro {
     width: 80%;
     max-width: 800px;
-    margin: 0 auto 2em;
+    margin: 0 0 2em;
 }
 
 .parameters-intro h2 {
-    text-align: center;
+    text-align: left;
 }
 
 .parameter-table {
@@ -521,11 +557,11 @@ details[open] .details-content {
 .water-changes {
     width: 90%;
     max-width: 1100px;
-    margin: 3em auto 0;
+    margin: 3em 0 0;
 }
 
 .water-changes h2 {
-    text-align: center;
+    text-align: left;
 }
 
 .water-changes a:link,
@@ -554,8 +590,8 @@ details[open] .details-content {
 }
 
 .feedback-fish {
-    margin: 2em auto 0;
-    width: 75%;
+    margin: 2em 0 0;
+    width: 70%;
     max-width: 100%;
 }
 
@@ -589,6 +625,8 @@ details[open] .details-content {
 
 .feedback-form fieldset {
     display: grid;
+    box-sizing: border-box;
+    width: 100%;
     grid-template-columns: 1fr 1fr;
     gap: 0.5em 1em;
     margin: 0.5em 0;
@@ -746,14 +784,16 @@ details[open] .details-content {
     }
 
     #wrapper {
-    display: grid;
-    grid-template-columns: 12em 1fr;
-    grid-template-areas:
-        "header header"
-        "homeheader homeheader"
-        "nav main"
-        "wave wave"
-        "footer footer";
+        display: grid;
+        grid-template-columns: 9em 1fr;
+        column-gap: 2em;
+        grid-template-areas:
+            "header header"
+            "homeheader homeheader"
+            "nav title"
+            "nav main"
+            "wave wave"
+            "footer footer";
     }
 }
 
@@ -795,14 +835,19 @@ details[open] .details-content {
     .home-intro,
     .journey-entry {
         display: grid;
-        grid-template-columns: 3fr 2fr;
+        grid-template-columns: 0.7fr 1fr;
         gap: 2em;
         margin-bottom: 2em;
     }
 
+    .home-intro .main-image,
+    .journey-image {
+        width: 100%;
+    }
+
     .livestock-entry {
         display: grid;
-        grid-template-columns: 3fr 2fr;
+        grid-template-columns: 0.7fr 1fr;
         gap: 2em;
         margin-bottom: 2em;
     }
@@ -816,6 +861,7 @@ details[open] .details-content {
     }
 
     .livestock-entry .main-image {
+        width: 100%;
         grid-column: 1;
         grid-row: 1;
     }
@@ -843,13 +889,39 @@ details[open] .details-content {
 
     .feedback-main {
         display: grid;
-        grid-template-columns: 3fr 2fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 2em;
         align-items: start;
     }
 
+    .feedback-intro {
+        display: contents;
+    }
+
+    .feedback-intro h2 {
+        grid-column: 1 / -1;
+        text-align: left;
+        margin-bottom: 0;
+    }
+
+    .feedback-form fieldset {
+        grid-template-columns: 1fr;
+    }
+
+    .feedback-fish {
+        width: 100%;
+        margin: 0;
+    }
+
+    .feedback-intro p {
+        margin: 0;
+    }
+
     .feedback-form {
-        margin-top: 1.5em;
+        margin-top: 0;
+        min-width: 0;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     footer {
